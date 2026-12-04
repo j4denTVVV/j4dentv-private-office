@@ -1,4 +1,6 @@
 # J4denTV roadmap
+- [ ] Current build — complete personal Office pages, connected editing, private uploads, search, focus and settings
+- [ ] Current build — change the welcome typography to Space Grotesk
 - [ ] Personal Office phase 1 — modern identity, new navigation, authenticated opening, Command Centre and Quick Capture
 - [ ] Personal Office phase 2 — Inbox triage, connected Projects, Calendar and Workshop
 - [ ] Personal Office phase 3 — People, private Library uploads, Playbooks and Focus

@@ -10,6 +10,7 @@
   --font-display: "Anton", "Oswald", sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Geist", "Inter", system-ui, sans-serif;
+  --font-welcome: "Space Grotesk", "Geist", sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -214,9 +215,9 @@
 
 .office { font-size: 14px; }
 .office input, .office select, .office textarea { color-scheme: dark; }
-.office .office-page-title { font-family: var(--font-serif); font-size: 44px; line-height: 1.1; }
+.office .office-page-title { font-family: var(--font-sans); font-size: 30px; font-weight: 600; line-height: 1.2; }
 .office-section { border-top: 1px solid var(--line); padding-top: 24px; min-width: 0; }
-.office-section h2 { font-family: var(--font-serif); font-size: 28px; line-height: 1.2; }
+.office-section h2 { font-family: var(--font-sans); font-size: 18px; font-weight: 600; line-height: 1.2; }
 .office-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
 .office-rail { width: 244px; }
 .office-rail[data-collapsed=true] { width: 72px; }
@@ -233,5 +234,5 @@
 @media (max-width: 767px) {
  .office-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
  .office-calendar-cell { min-height: 80px; padding: 4px; }
- .office .office-page-title { font-size: 36px; }
+ .office .office-page-title { font-size: 26px; }
 }

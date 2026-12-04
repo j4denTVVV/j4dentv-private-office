@@ -83,7 +83,7 @@ export function WelcomeIntro({ onClose, replay = false }: { onClose?: () => void
         <motion.p className="text-[10px] font-medium uppercase text-muted-foreground sm:text-xs" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.55, ease }}>
           WELCOME TO
         </motion.p>
-        <motion.h1 className="welcome-title mt-5 font-sans text-4xl font-bold uppercase leading-none sm:text-6xl md:text-7xl" initial={{ opacity: 0, y: 38, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay: 1.25, duration: 0.65, ease }}>
+        <motion.h1 className="welcome-title mt-5 font-welcome text-4xl font-bold uppercase leading-none sm:text-6xl md:text-7xl" initial={{ opacity: 0, y: 38, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ delay: 1.25, duration: 0.65, ease }}>
           Private Office
         </motion.h1>
         <motion.div aria-hidden className="welcome-divider mt-8 h-px w-40 sm:w-64" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 1.6, duration: 0.65, ease }} />
