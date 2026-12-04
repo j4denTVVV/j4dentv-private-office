@@ -4,7 +4,7 @@
 - [ ] Personal Office phase 3 — People, private Library uploads, Playbooks and Focus
 - [ ] Personal Office phase 4 — weekly/monthly Review, global search, recently opened and real activity
 - [ ] Personal Office phase 5 — authenticated create/edit/link/upload checks and desktop/mobile testing
-- [x] Visitor welcome splash — 4TV logo, cinematic sequence, session-only playback, instant skip and accessibility checks
+- [x] Private Office welcome splash — correct PRIVATE OFFICE title, Office-only playback, session-only sequence, instant skip and accessibility checks
 - [ ] Complete Office rebuild — shell, sidebar, login intro, information-rich Overview
 - [ ] Complete Office rebuild — all workspace pages, persistent forms, Quick Add and global search
 - [ ] Complete Office rebuild — archive/CMS controls and desktop/mobile end-to-end checks

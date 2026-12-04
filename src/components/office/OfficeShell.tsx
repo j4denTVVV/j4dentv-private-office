@@ -16,14 +16,14 @@ const searchTables=['tasks'] as const;
 const searchPaths=['/tasks'] as const;
 const searchLabels=['Tasks'];
 export function OfficeShell({children}:{children:ReactNode}) {
- const [collapsed,setCollapsed]=useState(false),[drawer,setDrawer]=useState(false),[quick,setQuick]=useState(false),[search,setSearch]=useState(false),[intro,setIntro]=useState(false);
+ const [collapsed,setCollapsed]=useState(false),[drawer,setDrawer]=useState(false),[quick,setQuick]=useState(false),[search,setSearch]=useState(false),[intro,setIntro]=useState(false),[replaying,setReplaying]=useState(false);
  const reduce=useReducedMotion(); const navigate=useNavigate(); const qc=useQueryClient(); const path=useLocation({select:l=>l.pathname});
  const {data:settings}=useQuery({...rowsQuery('office_settings')});
- const closeIntro=useCallback(()=>setIntro(false),[]);
+ const closeIntro=useCallback(()=>{setIntro(false);setReplaying(false)},[]);
  useEffect(()=>{setCollapsed(localStorage.getItem('office-sidebar')==='collapsed')},[]);
  useEffect(()=>{ if(!settings) return; const pending=sessionStorage.getItem(INTRO_PENDING)==='1'; sessionStorage.removeItem(INTRO_PENDING); if(shouldPlayIntro(pending,settings[0]?.play_opening??true,!!reduce||!!settings[0]?.reduce_motion))setIntro(true); },[settings,reduce]);
  useEffect(()=>{setDrawer(false)},[path]);
- useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(s=>!s)}};window.addEventListener('keydown',key);const replay=()=>setIntro(true);window.addEventListener('office-replay',replay);return()=>{window.removeEventListener('keydown',key);window.removeEventListener('office-replay',replay)}},[]);
+ useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(s=>!s)}};window.addEventListener('keydown',key);const replay=()=>{setReplaying(true);setIntro(true)};window.addEventListener('office-replay',replay);return()=>{window.removeEventListener('keydown',key);window.removeEventListener('office-replay',replay)}},[]);
  const results=searchTables.map(table=>useQuery({...rowsQuery(table),enabled:search}));
  function toggle(){const next=!collapsed;setCollapsed(next);localStorage.setItem('office-sidebar',next?'collapsed':'expanded')}
  async function lock(){await qc.cancelQueries();qc.clear();await supabase.auth.signOut();await navigate({to:'/office',replace:true})}
@@ -37,5 +37,5 @@ export function OfficeShell({children}:{children:ReactNode}) {
  <main className="mx-auto max-w-[1640px] p-4 py-7 md:p-8"><motion.div key={path} initial={reduce?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.25}}>{children}</motion.div></main></div>
  <Dialog open={quick} onOpenChange={setQuick}><DialogContent className="office max-w-xl"><DialogTitle className="font-serif text-3xl">Create something</DialogTitle><div className="mt-4 grid gap-2 sm:grid-cols-2">{QUICK_ADD.filter(q=>q.to==='/tasks').map((q,i)=>{const Icon=[Radio,Target,Radio,Radio,Clapperboard,Lightbulb,Target,Users,CheckSquare][i]??Plus;return <Button asChild variant="outline" key={q.type} className="h-14 justify-start"><Link to={q.to} search={{new:q.type}} onClick={()=>setQuick(false)}><Icon/>New {q.label}</Link></Button>})}</div></DialogContent></Dialog>
  <Dialog open={search} onOpenChange={setSearch}><DialogContent className="office p-0"><DialogTitle className="sr-only">Global search</DialogTitle><Command><CommandInput placeholder="Search the Office…"/><CommandList><CommandEmpty>No matching records.</CommandEmpty>{results.map((r,i)=><CommandGroup key={searchTables[i]} heading={searchLabels[i]}>{r.isError&&<p className="p-3 text-sm text-destructive">Couldn't load results.</p>}{r.data?.map(row=>{const record=row as unknown as Record<string,unknown>;const label=String(record['title']??record['name']??record['photo_key']??'Untitled');return <CommandItem key={String(record['id'])} value={`${searchLabels[i]} ${label}`} onSelect={()=>{setSearch(false);navigate({to:searchPaths[0],search:{}})}}>{label}</CommandItem>})}</CommandGroup>)}</CommandList></Command></DialogContent></Dialog>
- <AnimatePresence>{intro&&<Opening close={closeIntro}/>}</AnimatePresence></div>
+ <AnimatePresence>{intro&&<Opening close={closeIntro} replay={replaying}/>}</AnimatePresence></div>
 }

@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WelcomeIntro, WELCOME_INTRO_KEY } from "@/components/site/WelcomeIntro";
 
-describe("visitor welcome intro", () => {
+describe("Private Office welcome intro", () => {
   beforeEach(() => {
     sessionStorage.clear();
     vi.useFakeTimers();
@@ -26,6 +26,22 @@ describe("visitor welcome intro", () => {
     expect(document.body.style.overflow).toBe("hidden");
     fireEvent.click(screen.getByRole("dialog"));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe("auto");
+  });
+  it("notifies the Office when a session has already seen the intro", () => {
+    sessionStorage.setItem(WELCOME_INTRO_KEY, "1");
+    const onClose = vi.fn();
+    render(<WelcomeIntro onClose={onClose} />);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+  it("allows an explicit Office replay without repeating automatic playback", () => {
+    sessionStorage.setItem(WELCOME_INTRO_KEY, "1");
+    const onClose = vi.fn();
+    render(<WelcomeIntro onClose={onClose} replay />);
+    expect(document.body.style.overflow).toBe("hidden");
+    fireEvent.click(screen.getByRole("dialog"));
+    expect(onClose).toHaveBeenCalledOnce();
     expect(document.body.style.overflow).toBe("auto");
   });
   it("exits at 2.9 seconds and clears after the 0.7 second transition", () => {

@@ -9,6 +9,7 @@ import { lux } from "@/components/ui/lux-button";
 import { enterOffice } from "@/lib/office/auth.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { INTRO_PENDING } from "@/lib/office/workspace";
+import { WelcomeIntro } from "@/components/site/WelcomeIntro";
 
 export const Route = createFileRoute("/office")({
   validateSearch: (s: Record<string, unknown>): { expired?: boolean | undefined } => ({ expired: s["expired"] ? true : undefined }),
@@ -57,6 +58,7 @@ function Login() {
 
   return (
     <main className="grid min-h-screen place-items-center bg-background px-6">
+      <WelcomeIntro />
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} className="w-full max-w-sm">
         <motion.img src={LOGO} alt="4TV" className="mx-auto h-10 w-auto" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.15, ease: EASE }} />
         <div className="mt-10 text-center">
