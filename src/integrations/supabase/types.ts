@@ -22,6 +22,7 @@ export type Database = {
           label: string
           owner_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -49,6 +50,7 @@ export type Database = {
           recorded_on: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -82,6 +84,7 @@ export type Database = {
           title: string | null
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           album?: string | null
           created_at?: string
@@ -123,6 +126,7 @@ export type Database = {
           stage: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           audience?: string | null
           contact?: string | null
@@ -163,7 +167,7 @@ export type Database = {
       }
       content_projects: {
         Row: {
-          captions: Json
+          captions: NonNullable<Json>
           created_at: string
           description: string | null
           due_date: string | null
@@ -181,8 +185,9 @@ export type Database = {
           thumbnail_url: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
-          captions?: Json
+          captions?: NonNullable<Json>
           created_at?: string
           description?: string | null
           due_date?: string | null
@@ -201,7 +206,7 @@ export type Database = {
           title: string
         }
         Update: {
-          captions?: Json
+          captions?: NonNullable<Json>
           created_at?: string
           description?: string | null
           due_date?: string | null
@@ -235,6 +240,7 @@ export type Database = {
           price_gbp: number | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           brand?: string | null
           category?: string | null
@@ -277,6 +283,7 @@ export type Database = {
           starts_at: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           ends_at?: string | null
@@ -325,6 +332,7 @@ export type Database = {
           started_at: string
           task_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_sec: number
@@ -374,6 +382,7 @@ export type Database = {
           recorded_at: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           goal_id: string
@@ -417,6 +426,7 @@ export type Database = {
           title: string
           unit: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current?: number | null
@@ -461,6 +471,7 @@ export type Database = {
           tags: string[]
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -496,6 +507,7 @@ export type Database = {
           ip: string
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -519,6 +531,7 @@ export type Database = {
           status: string
           subs: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -545,6 +558,7 @@ export type Database = {
           record_id: string
           target_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -583,6 +597,7 @@ export type Database = {
           record_id: string
           view: string
         }
+        ComputedFields: never
         Insert: {
           opened_at?: string
           owner_id?: string
@@ -610,7 +625,7 @@ export type Database = {
           body: string
           category: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           due_date: string | null
           id: string
           kind: string
@@ -621,11 +636,12 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           category?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           due_date?: string | null
           id?: string
           kind: string
@@ -640,7 +656,7 @@ export type Database = {
           body?: string
           category?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           due_date?: string | null
           id?: string
           kind?: string
@@ -671,6 +687,7 @@ export type Database = {
           reduce_motion: boolean
           sidebar_collapsed: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -693,7 +710,7 @@ export type Database = {
       }
       stream_segments: {
         Row: {
-          checklist: Json
+          checklist: NonNullable<Json>
           description: string | null
           duration_min: number
           id: string
@@ -703,8 +720,9 @@ export type Database = {
           position: number
           stream_id: string
         }
+        ComputedFields: never
         Insert: {
-          checklist?: Json
+          checklist?: NonNullable<Json>
           description?: string | null
           duration_min?: number
           id?: string
@@ -715,7 +733,7 @@ export type Database = {
           stream_id: string
         }
         Update: {
-          checklist?: Json
+          checklist?: NonNullable<Json>
           description?: string | null
           duration_min?: number
           id?: string
@@ -738,7 +756,7 @@ export type Database = {
       streams: {
         Row: {
           category: string | null
-          checklist: Json
+          checklist: NonNullable<Json>
           created_at: string
           description: string | null
           duration_min: number | null
@@ -757,9 +775,10 @@ export type Database = {
           stream_type: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
-          checklist?: Json
+          checklist?: NonNullable<Json>
           created_at?: string
           description?: string | null
           duration_min?: number | null
@@ -780,7 +799,7 @@ export type Database = {
         }
         Update: {
           category?: string | null
-          checklist?: Json
+          checklist?: NonNullable<Json>
           created_at?: string
           description?: string | null
           duration_min?: number | null
@@ -818,6 +837,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           completed_at?: string | null
@@ -872,6 +892,7 @@ export type Database = {
           section_key: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -909,6 +930,7 @@ export type Database = {
           wins: string | null
           worked: string | null
         }
+        ComputedFields: never
         Insert: {
           challenges?: string | null
           created_at?: string
@@ -940,7 +962,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      office_session_ok: { Args: never; Returns: boolean }
+      office_session_ok: { Args: Record<PropertyKey, never>; Returns: boolean }
       organise_inbox: {
         Args: {
           destination: string
@@ -950,7 +972,7 @@ export type Database = {
         Returns: string
       }
       public_biography: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           body: string
           section_key: string
