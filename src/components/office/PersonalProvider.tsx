@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from '@tanstack/react-router';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { officeQuery } from '@/lib/office/personal-queries';
@@ -13,7 +12,7 @@ import { Plus, Trash2, Paperclip, Loader2, X } from 'lucide-react';
 
 function usePersonalState() {
  const records=useQuery(officeQuery('office_records')),tasks=useQuery(officeQuery('tasks')),events=useQuery(officeQuery('events')),recent=useQuery(officeQuery('office_recent')),links=useQuery(officeQuery('office_links')),activity=useQuery(officeQuery('activity')),settings=useQuery(officeQuery('office_settings'));
- const qc=useQueryClient();const navigate=useNavigate();
+ const qc=useQueryClient();
  const [editor,setEditor]=useState<{kind:RecordKind;row?:OfficeRecord;projectId?:string;category?:string}|null>(null);
  const refresh=async()=>{await Promise.all(['office_records','tasks','events','office_recent','office_links','activity','office_settings'].map(t=>qc.invalidateQueries({queryKey:[t]})))};
  async function saveRecord(value:Ins<'office_records'>,id?:string) {
@@ -41,8 +40,7 @@ function usePersonalState() {
  }
  function openRecord(row:OfficeRecord) {
   void markRecent(row);
-  if(row.kind==='project'){void navigate({to:'/projects/$projectId',params:{projectId:row.id}});return;}
-  setEditor({kind:row.kind as RecordKind,row});
+   setEditor({kind:row.kind as RecordKind,row});
  }
  function createRecord(kind:RecordKind,projectId?:string,category?:string) {setEditor({kind,...(projectId?{projectId}:{}),...(category?{category}:{})});}
  async function toggleTask(task:Row<'tasks'>) {
