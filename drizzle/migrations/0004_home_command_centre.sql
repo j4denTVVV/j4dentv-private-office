@@ -1,0 +1,3 @@
+ALTER TABLE public.office_settings ADD COLUMN IF NOT EXISTS current_activity text, ADD COLUMN IF NOT EXISTS current_task_id uuid, ADD COLUMN IF NOT EXISTS activity_updated_at timestamptz;
+ALTER TABLE public.stream_segments ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'upcoming', ADD COLUMN IF NOT EXISTS planned_start text;
+ALTER TABLE public.stream_segments ADD CONSTRAINT stream_segments_status_check CHECK (status IN ('upcoming','in_progress','completed'));

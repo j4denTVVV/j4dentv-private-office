@@ -29,6 +29,13 @@
       "when": 1794263950950,
       "tag": "0003_personal_office_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796485860689,
+      "tag": "0004_home_command_centre",
+      "breakpoints": true
     }
   ]
 }

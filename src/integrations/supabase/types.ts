@@ -679,7 +679,10 @@ export type Database = {
       }
       office_settings: {
         Row: {
+          activity_updated_at: string | null
           created_at: string
+          current_activity: string | null
+          current_task_id: string | null
           display_name: string | null
           notify_streams: boolean
           owner_id: string
@@ -689,7 +692,10 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          activity_updated_at?: string | null
           created_at?: string
+          current_activity?: string | null
+          current_task_id?: string | null
           display_name?: string | null
           notify_streams?: boolean
           owner_id?: string
@@ -698,7 +704,10 @@ export type Database = {
           sidebar_collapsed?: boolean
         }
         Update: {
+          activity_updated_at?: string | null
           created_at?: string
+          current_activity?: string | null
+          current_task_id?: string | null
           display_name?: string | null
           notify_streams?: boolean
           owner_id?: string
@@ -717,7 +726,9 @@ export type Database = {
           name: string
           notes: string | null
           owner_id: string
+          planned_start: string | null
           position: number
+          status: string
           stream_id: string
         }
         ComputedFields: never
@@ -729,7 +740,9 @@ export type Database = {
           name: string
           notes?: string | null
           owner_id?: string
+          planned_start?: string | null
           position?: number
+          status?: string
           stream_id: string
         }
         Update: {
@@ -740,7 +753,9 @@ export type Database = {
           name?: string
           notes?: string | null
           owner_id?: string
+          planned_start?: string | null
           position?: number
+          status?: string
           stream_id?: string
         }
         Relationships: [
