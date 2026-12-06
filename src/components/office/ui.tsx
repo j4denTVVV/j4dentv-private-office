@@ -46,9 +46,9 @@ export function SectionTitle({ children, action }: { children: ReactNode; action
 export function Empty({ text, to, cta, onClick }: { text: string; to?: string; cta?: string; onClick?: () => void }) {
   return (
     <div className="border-t border-line py-8">
-      <p className="font-serif text-2xl italic text-muted-foreground">{text}</p>
-      {cta && to && <Link to={to} className="link-draw mt-3 inline-block text-[12px] uppercase tracking-[0.16em] text-foreground">{cta}</Link>}
-      {cta && onClick && <button onClick={onClick} className="link-draw mt-3 inline-block text-[12px] uppercase tracking-[0.16em] text-foreground">{cta}</button>}
+      <p className="text-base text-muted-foreground">{text}</p>
+      {cta && to && <Button asChild variant="ghost" className="mt-3"><Link to={to}>{cta}</Link></Button>}
+      {cta && onClick && <Button variant="ghost" onClick={onClick} className="mt-3">{cta}</Button>}
     </div>
   );
 }

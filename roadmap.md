@@ -1,6 +1,8 @@
 # J4denTV roadmap
+- [x] Home redesign continuation — Geist typography/palette, profile menu/preferences, Home layout, desktop/mobile visual checks with fixtures, and 21 rule/regression tests
+- [ ] Home redesign continuation — real saved activity/segments/tasks/preferences verification; blocked by test sessions failing the existing Office session check (owner sign-in required)
 - [ ] Current build — complete personal Office pages, connected editing, private uploads, search, focus and settings
-- [ ] Current build — change the welcome typography to Space Grotesk
+- [x] Current build — welcome typography updated to Geist, superseding the earlier Space Grotesk request
 - [ ] Personal Office phase 1 — modern identity, new navigation, authenticated opening, Command Centre and Quick Capture
 - [ ] Personal Office phase 2 — Inbox triage, connected Projects, Calendar and Workshop
 - [ ] Personal Office phase 3 — People, private Library uploads, Playbooks and Focus

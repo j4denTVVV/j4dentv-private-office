@@ -22,6 +22,8 @@
   --color-surface: var(--surface);
   --color-elevated: var(--elevated);
   --color-hover: var(--hover);
+  --color-navigation: var(--navigation);
+  --color-live: var(--live);
   --color-champagne: var(--champagne);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
@@ -53,6 +55,8 @@
   --surface: #101012;
   --elevated: #19191c;
   --hover: #232326;
+  --navigation: var(--surface);
+  --live: oklch(0.73 0.15 155);
   --foreground: #f5f4f0;
   --muted-foreground: #aaa9a4;
   --subtle: #777777;
@@ -185,35 +189,44 @@
   &:focus { outline: none; border-color: var(--champagne); }
 }
 
-/* Private Office scope — its own warmer palette and editorial type, same system. */
+/* Private Office scope — contemporary sans-serif, shared semantic system. */
 .office {
-  --background: #10100f;
-  --surface: #191917;
-  --elevated: #211f1b;
-  --hover: #262622;
-  --foreground: #f2efe8;
-  --muted-foreground: #a09b92;
-  --subtle: #77736c;
-  --champagne: #b69a70;
-  --line: #302e2a;
-  --line-strong: #45423c;
+  --font-welcome: var(--font-sans);
+  --background: #0b0c0e;
+  --navigation: #111316;
+  --surface: #171a1e;
+  --elevated: #1d2126;
+  --hover: #252a30;
+  --foreground: #f5f5f2;
+  --muted-foreground: #a2a6ab;
+  --subtle: #8a9098;
+  --champagne: #b99b72;
+  --line: #292e34;
+  --line-strong: #3c444d;
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-sans);
 }
 @utility office-h {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 600;
   letter-spacing: 0;
-  line-height: 0.95;
+  line-height: 1.2;
 }
 @utility olabel {
   font-size: 12px;
   letter-spacing: 0;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--subtle);
 }
 
 .office { font-size: 14px; }
+.office .font-serif, .office .display { font-family: var(--font-sans); }
+.office .italic { font-style: normal; }
+.office .eyebrow { font-size: 12px; letter-spacing: 0; text-transform: none; }
+.office * { letter-spacing: 0; }
+.office-home-section { min-width: 0; height: 100%; border-top: 1px solid var(--line); padding: 24px 0; }
+.office-home-section h2 { font-size: 16px; }
 .office input, .office select, .office textarea { color-scheme: dark; }
 .office .office-page-title { font-family: var(--font-sans); font-size: 30px; font-weight: 600; line-height: 1.2; }
 .office-section { border-top: 1px solid var(--line); padding-top: 24px; min-width: 0; }
