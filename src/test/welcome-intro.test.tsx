@@ -44,9 +44,9 @@ describe("Private Office welcome intro", () => {
     expect(onClose).toHaveBeenCalledOnce();
     expect(document.body.style.overflow).toBe("auto");
   });
-  it("exits at 2.9 seconds and clears after the 0.7 second transition", () => {
+  it("starts leaving at 3.8 seconds and clears after the 0.7 second wipe", () => {
     render(<WelcomeIntro />);
-    act(() => { vi.advanceTimersByTime(2900); });
+    act(() => { vi.advanceTimersByTime(3800); });
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(700); });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
