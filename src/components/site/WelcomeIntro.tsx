@@ -99,7 +99,6 @@ export function WelcomeIntro({ onClose, replay = false }: { onClose?: () => void
           <img src={LOGO} alt="" />
           <span>J4DENTV</span>
         </div>
-        <span>PRIVATE ACCESS</span>
       </motion.div>
 
       <div aria-hidden className="welcome-sequence">

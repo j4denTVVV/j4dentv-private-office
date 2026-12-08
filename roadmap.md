@@ -1,4 +1,5 @@
 # J4denTV roadmap
+- [ ] Add luxury shimmer and idle motion to the Private Office opening/login; remove access phrases and verify desktop/mobile
 - [x] Replace the Private Office opening with a cinematic layered-light sequence; verify session, skip, replay and reduced-motion behaviour
 - [x] Home redesign continuation — Geist typography/palette, profile menu/preferences, Home layout, desktop/mobile visual checks with fixtures, and 21 rule/regression tests
 - [ ] Home redesign continuation — real saved activity/segments/tasks/preferences verification; blocked by test sessions failing the existing Office session check (owner sign-in required)

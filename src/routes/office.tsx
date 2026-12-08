@@ -63,8 +63,7 @@ function Login() {
         <motion.img src={LOGO} alt="4TV" className="mx-auto h-10 w-auto" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.15, ease: EASE }} />
         <div className="mt-10 text-center">
           <p className="eyebrow">J4denTV</p>
-          <h1 className="mt-3 text-4xl font-semibold">The Private Office</h1>
-          <p className="mt-4 text-base text-muted-foreground">Private access. Your workspace awaits.</p>
+          <h1 className="office-login-title mt-3 text-4xl font-semibold">The Private Office</h1>
         </div>
         <form onSubmit={submit} className="mt-10 space-y-4">
           <label className="block">
