@@ -316,63 +316,93 @@
   &:focus { outline: none; border-color: var(--champagne); }
 }
 
-/* Private Office scope — contemporary sans-serif, shared semantic system. */
+/* Private Office — strictly monochrome; public identity remains unchanged. */
 .office {
-  --font-welcome: var(--font-sans);
-  --background: #0b0c0e;
-  --navigation: #111316;
-  --surface: #171a1e;
-  --elevated: #1d2126;
-  --hover: #252a30;
-  --foreground: #f5f5f2;
-  --muted-foreground: #a2a6ab;
-  --subtle: #8a9098;
-  --champagne: #b99b72;
-  --line: #292e34;
-  --line-strong: #3c444d;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
+ --font-sans: "DM Sans", sans-serif;
+ --font-display: "Barlow Condensed", "Anton", sans-serif;
+ --font-mono: "IBM Plex Mono", monospace;
+ --background: #050505;
+ --navigation: #0b0b0c;
+ --surface: #111113;
+ --elevated: #18181a;
+ --hover: #202022;
+ --foreground: #f6f6f4;
+ --muted-foreground: #a5a5a5;
+ --subtle: #737373;
+ --champagne: #f1f1ef;
+ --live: #f6f6f4;
+ --line: #292929;
+ --line-strong: #404040;
+ --primary: #f1f1ef;
+ --primary-foreground: #080808;
+ --secondary: var(--elevated);
+ --secondary-foreground: var(--foreground);
+ --card: var(--surface);
+ --card-foreground: var(--foreground);
+ --popover: var(--elevated);
+ --popover-foreground: var(--foreground);
+ --muted: var(--elevated);
+ --accent: var(--hover);
+ --accent-foreground: var(--foreground);
+ --destructive: var(--foreground);
+ --destructive-foreground: var(--background);
+ --border: var(--line);
+ --input: var(--line-strong);
+ --ring: var(--foreground);
+ background: var(--background);
+ color: var(--foreground);
+ font-family: var(--font-sans);
+ font-size: 14px;
 }
-@utility office-h {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.2;
-}
-@utility olabel {
-  font-size: 12px;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--subtle);
-}
-
-.office { font-size: 14px; }
-.office .font-serif, .office .display { font-family: var(--font-sans); }
-.office .italic { font-style: normal; }
-.office .eyebrow { font-size: 12px; letter-spacing: 0; text-transform: none; }
 .office * { letter-spacing: 0; }
-.office-home-section { min-width: 0; height: 100%; border-top: 1px solid var(--line); padding: 24px 0; }
-.office-home-section h2 { font-size: 16px; }
+.office .font-serif { font-family: var(--font-sans); }
+.office .italic { font-style: normal; }
 .office input, .office select, .office textarea { color-scheme: dark; }
-.office .office-page-title { font-family: var(--font-sans); font-size: 30px; font-weight: 600; line-height: 1.2; }
-.office-section { border-top: 1px solid var(--line); padding-top: 24px; min-width: 0; }
-.office-section h2 { font-family: var(--font-sans); font-size: 18px; font-weight: 600; line-height: 1.2; }
-.office-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
-.office-rail { width: 244px; }
-.office-rail[data-collapsed=true] { width: 72px; }
-.office-frame { padding-left: 244px; }
-.office-frame[data-collapsed=true] { padding-left: 72px; }
-.office-nav-link { display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 8px 12px; border-radius: 5px; color: var(--muted-foreground); transition: background 180ms, color 180ms; }
-.office-nav-link:hover { background: var(--hover); color: var(--foreground); }
-.office-nav-link[data-status=active] { color: var(--champagne); background: var(--elevated); box-shadow: inset 2px 0 var(--champagne); }
-.office-calendar-cell { min-height: 116px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px; min-width: 0; }
-@media (max-width: 1023px) {
- .office-frame, .office-frame[data-collapsed=true] { padding-left: 0; }
- .office-rail, .office-rail[data-collapsed=true] { width: min(320px, 88vw); }
+.office .display, .office .office-h, .office .office-page-title, .office-home-section h2, .office-section h2, .office-title, .office-number {
+ font-family: var(--font-display);
+ font-weight: 700;
+ text-transform: uppercase;
+ line-height: 1;
 }
+.office .office-page-title, .office-title { font-size: 64px; }
+.office .office-h { font-size: 28px; }
+.office .eyebrow, .office-meta { font-family: var(--font-mono); font-size: 10px; line-height: 1.6; text-transform: uppercase; }
+.office-number { font-size: 44px; }
+.office-stat { min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 22px; background: var(--navigation); }
+.office-home-section { min-width: 0; padding-block: 24px; border-top: 1px solid var(--line); }
+.office-home-section h2 { font-size: 26px; }
+.office-section { border-top: 1px solid var(--line); padding-top: 24px; min-width: 0; }
+.office-grid { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 32px; }
+.office-tabs { display: flex; gap: 6px; }
+.office-tab { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; min-height: 42px; border: 1px solid var(--line); border-radius: 5px; font-family: var(--font-display); font-size: 18px; font-weight: 600; text-transform: uppercase; color: var(--muted-foreground); transition: color 200ms, background 200ms, border-color 200ms; }
+.office-tab:hover { color: var(--foreground); border-color: var(--line-strong); background: var(--surface); }
+.office-tab[data-active=true] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.office-tab svg { width: 15px; height: 15px; }
+.office-subnav { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 18px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+.office-subnav [aria-pressed=true] { background: var(--elevated); color: var(--foreground); }
+.office-live { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--muted-foreground); }
+.office-live-dot { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--subtle); }
+.office-live[data-live=true] { color: var(--foreground); }
+.office-live[data-live=true] .office-live-dot { background: var(--foreground); outline: 1px solid var(--line-strong); outline-offset: 4px; animation: office-onair 2.4s ease-in-out infinite; }
+.office-wave { display: flex; align-items: center; gap: 2px; height: 14px; margin-left: 2px; }
+.office-wave i { width: 2px; height: 8px; background: var(--foreground); animation: office-wave 1s ease-in-out infinite alternate; }
+.office-wave i:nth-child(2) { animation-delay: .3s; }
+.office-wave i:nth-child(3) { animation-delay: .6s; }
+.office-wave i:nth-child(4) { animation-delay: .2s; }
+@keyframes office-wave { from { transform: scaleY(.4); } to { transform: scaleY(1.5); } }
+@keyframes office-onair { 50% { outline-color: var(--foreground); } }
+.office-entrance { position: relative; isolation: isolate; }
+.office-entrance::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at center, var(--elevated), var(--background) 68%); opacity: .65; }
+.office-entrance::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, var(--line) 3px 4px); opacity: .055; }
+.office-login-title { font-family: var(--font-display); font-size: 72px; font-weight: 700; line-height: .96; text-transform: uppercase; color: var(--foreground); background: none; animation: none; }
+.office .welcome-intro { background: var(--background); }
+.office .welcome-title { font-family: var(--font-display); background: none; color: var(--foreground); animation: none; }
+.office .welcome-mark, .office .welcome-mark::before, .office .welcome-cinema-light { animation: none; }
+.office .welcome-mark img { filter: none; }
 @media (max-width: 767px) {
- .office-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
- .office-calendar-cell { min-height: 80px; padding: 4px; }
- .office .office-page-title { font-size: 26px; }
+ .office-title, .office .office-page-title { font-size: 46px; }
+ .office-login-title { font-size: 60px; }
+ .office-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+ .office-stat { padding: 16px; }
+ .office-number { font-size: 36px; }
 }

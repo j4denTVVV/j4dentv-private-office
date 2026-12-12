@@ -12,16 +12,18 @@ import { supabase } from "@/integrations/supabase/client";
 import { Stagger } from "@/components/office/ui";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { OverviewStats, DailySchedule, GrowthSnapshot, WorkSnapshot } from "@/components/office/OverviewSummary";
+import { LiveIndicator, useOfficeLive } from "@/components/office/LiveIndicator";
 import { openPriorities, onAirSegments } from "@/lib/office/home";
 
 export const Route = createFileRoute("/_authenticated/hq")({
   loader: ({ context }) => context.queryClient.ensureQueryData(tasksQuery),
   head: () => ({
     meta: [
-      { title: "Home — The Private Office" },
+      { title: "Office Control — The Private Office" },
       { name: "description", content: "J4denTV's private command centre." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Home — J4denTV Private Office" },
+      { property: "og:title", content: "Office Control — J4denTV Private Office" },
       { property: "og:description", content: "Private workspace." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -44,33 +46,14 @@ function elapsed(iso: string, now: number) {
 const london = (iso: string) => new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" }).format(new Date(iso));
 
 function Hq() {
-  const { data: tasks } = useSuspenseQuery(tasksQuery);
-  const { data: settings } = useQuery(rowsQuery("office_settings"));
-  const open = openPriorities(tasks);
-  const [hello, setHello] = useState("Welcome back");
-  useEffect(() => setHello(greeting()), []);
-  return (
-    <div className="space-y-6">
-      <Stagger>
-        <header className="flex flex-col gap-5 pb-2 md:flex-row md:items-end md:justify-between">
-          <div className="min-w-0">
-            <p className="text-sm text-muted-foreground">{hello}, {settings?.[0]?.display_name || "J4"}</p>
-            <h1 className="mt-2 text-4xl font-semibold md:text-5xl">What's the move?</h1>
-            <p className="mt-3 max-w-xl text-muted-foreground">{open.length ? `${open.length} open ${open.length === 1 ? "task" : "tasks"} on your desk. Pick one, plan the stream, get it done.` : "Your desk is clear. Plan the next stream or capture something new."}</p>
-          </div>
-          <Button asChild><Link to="/tasks" search={{ new: "Task" }}><Plus />New task</Link></Button>
-        </header>
-      </Stagger>
-      <div className="grid gap-x-8 gap-y-0 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <Stagger i={1}><LivePanel /></Stagger>
-        <Stagger i={2}><ActivityPanel tasks={open} /></Stagger>
-      </div>
-      <div className="grid gap-x-8 gap-y-0 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-        <Stagger i={3}><RunOfShow /></Stagger>
-        <Stagger i={4}><TaskPanel open={open} done={tasks.length - open.length} /></Stagger>
-      </div>
-    </div>
-  );
+ const {data:tasks}=useSuspenseQuery(tasksQuery);const open=openPriorities(tasks);
+ const [date,setDate]=useState('');useEffect(()=>setDate(new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'}).format(new Date())),[]);
+ return <div>
+  <header className="mb-8 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4"><div className="min-w-0"><p className="office-meta text-subtle">J4DENTV / PRIVATE OFFICE</p><h1 className="office-title mt-3">OFFICE CONTROL.</h1><p className="mt-4 text-muted-foreground">Everything behind the content.</p></div><div className="text-right"><p className="office-meta mb-4 hidden text-subtle md:block">{date}</p><Button variant="outline" onClick={()=>window.dispatchEvent(new Event('office-quick-add'))}><Plus/><span className="hidden sm:inline">Quick Add</span></Button></div></header>
+  <OverviewStats/>
+  <div className="my-7 flex flex-wrap gap-2">{[{label:'Plan stream',to:'/plan',type:'stream'},{label:'New content',to:'/studio',type:'content'},{label:'Add task',to:'/tasks',type:'Task'},{label:'Add idea',to:'/studio',type:'idea'},{label:'Update goal',to:'/growth',type:'goal'},{label:'Add equipment',to:'/equipment',type:'equipment'}].map(a=><Button asChild key={a.label} variant="outline" size="sm"><Link to={a.to} search={{new:a.type}}><Plus/>{a.label}</Link></Button>)}</div>
+  <div className="office-grid"><div className="min-w-0"><DailySchedule/><RunOfShow/><WorkSnapshot/></div><div className="min-w-0"><LivePanel/><ActivityPanel tasks={open}/><TaskPanel open={open} done={tasks.length-open.length}/><GrowthSnapshot/></div></div>
+ </div>;
 }
 
 function Panel({ title, action, children, className = "" }: { title: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
@@ -79,12 +62,9 @@ function Panel({ title, action, children, className = "" }: { title: string; act
   </section>;
 }
 
-function useLive() {
-  const fn = useServerFn(getLiveStatus);
-  return useQuery({ queryKey: ["twitch-live"], queryFn: () => fn(), refetchInterval: 60_000 });
-}
+const useLive = useOfficeLive;
 
-function LivePanel() {
+export function LivePanel() {
   const { data, isLoading, isError } = useLive();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 30_000); return () => clearInterval(t); }, []);
@@ -92,7 +72,7 @@ function LivePanel() {
   const link = <a href="https://www.twitch.tv/j4denTV" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">twitch.tv/j4denTV <ArrowUpRight className="h-4 w-4" /></a>;
   return <Panel title="Stream status" action={link} className="relative overflow-hidden">
     {isLoading ? <p className="text-muted-foreground">Checking Twitch…</p> : state === "live" && data?.state === "live" ? <div>
-      <span className="inline-flex items-center gap-2 rounded-full bg-live/15 px-3 py-1 text-sm font-semibold text-live"><span className="h-2 w-2 animate-pulse rounded-full bg-live" />LIVE · {elapsed(data.startedAt, now)}</span>
+      <span className="inline-flex items-center gap-2 rounded-full bg-live/15 px-3 py-1 text-sm font-semibold text-live"><LiveIndicator /> · {elapsed(data.startedAt, now)}</span>
       <p className="mt-4 break-words text-2xl font-semibold">{data.title || "Untitled stream"}</p>
       {data.game && <p className="mt-1 text-muted-foreground">{data.game}</p>}
     </div> : state === "offline" && data?.state === "offline" ? <div>
@@ -139,7 +119,7 @@ function ActivityPanel({ tasks }: { tasks: Row<"tasks">[] }) {
 }
 
 type Seg = Row<"stream_segments">;
-function RunOfShow() {
+export function RunOfShow() {
   const qc = useQueryClient();
   const live = useLive().data?.state === "live";
   const { data: streams } = useQuery(rowsQuery("streams"));

@@ -1,44 +1,53 @@
-import { Link, useNavigate, useLocation } from '@tanstack/react-router';
+import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Menu, Plus, LockKeyhole, PanelLeftClose, PanelLeftOpen, Search, LayoutDashboard, CheckSquare, Timer, CalendarDays, Radio, Gamepad2, Clapperboard, Lightbulb, Users, ChartNoAxesCombined, Target, NotebookPen, Images, Globe, Wrench, Monitor, Settings, ArrowUpRight } from 'lucide-react';
+import { Menu, Plus, Search, LayoutDashboard, CalendarDays, Clapperboard, Share2, TrendingUp, Wrench, Library, Globe, Settings, ArrowUpRight, LockKeyhole } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { LOGO } from '@/lib/site';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from '@/components/ui/command';
-import { NAV_GROUPS, QUICK_ADD, titleFor } from '@/lib/office/nav';
+import { OFFICE_SECTIONS, QUICK_ADD } from '@/lib/office/nav';
 import { rowsQuery, INTRO_PENDING, shouldPlayIntro } from '@/lib/office/workspace';
 import { Opening } from './Opening';
 import { AccountMenu } from './AccountMenu';
-import { SpinningLogo } from '@/components/site/SpinningLogo';
-const icons=[LayoutDashboard,CheckSquare,Timer,CalendarDays,Radio,Gamepad2,Clapperboard,Lightbulb,Users,ChartNoAxesCombined,Target,NotebookPen,Images,Globe,Wrench,Monitor];
-const searchTables=['tasks'] as const;
-const searchPaths=['/tasks'] as const;
-const searchLabels=['Tasks'];
+import { LiveIndicator } from './LiveIndicator';
+const icons={overview:LayoutDashboard,plan:CalendarDays,content:Clapperboard,social:Share2,growth:TrendingUp,equipment:Wrench,resources:Library,website:Globe,settings:Settings};
+const searchTables=['tasks','streams','content_projects','ideas','goals','equipment'] as const;
+const searchPaths=['/tasks','/plan','/studio','/studio','/growth','/equipment'] as const;
+const searchLabels=['Tasks','Streams','Content','Ideas','Goals','Equipment'];
 export function OfficeShell({children}:{children:ReactNode}) {
- const [collapsed,setCollapsed]=useState(false),[drawer,setDrawer]=useState(false),[quick,setQuick]=useState(false),[search,setSearch]=useState(false),[intro,setIntro]=useState(false),[replaying,setReplaying]=useState(false),[preferences,setPreferences]=useState(false);
- const systemReduce=useReducedMotion(); const navigate=useNavigate(); const qc=useQueryClient(); const path=useLocation({select:l=>l.pathname});
- const {data:settings}=useQuery({...rowsQuery('office_settings')});
+ const [drawer,setDrawer]=useState(false),[quick,setQuick]=useState(false),[search,setSearch]=useState(false),[intro,setIntro]=useState(false),[replaying,setReplaying]=useState(false),[preferences,setPreferences]=useState(false);
+ const systemReduce=useReducedMotion();const navigate=useNavigate();const qc=useQueryClient();const path=useLocation({select:l=>l.pathname});
+ const {data:settings}=useQuery(rowsQuery('office_settings'));
  const reduce=!!systemReduce||!!settings?.[0]?.reduce_motion;
  const closeIntro=useCallback(()=>{setIntro(false);setReplaying(false)},[]);
- useEffect(()=>{setCollapsed(localStorage.getItem('office-sidebar')==='collapsed')},[]);
- useEffect(()=>{ if(!settings) return; const pending=sessionStorage.getItem(INTRO_PENDING)==='1'; sessionStorage.removeItem(INTRO_PENDING); if(shouldPlayIntro(pending,settings[0]?.play_opening??true,!!reduce||!!settings[0]?.reduce_motion))setIntro(true); },[settings,reduce]);
+ useEffect(()=>{if(!settings)return;const pending=sessionStorage.getItem(INTRO_PENDING)==='1';sessionStorage.removeItem(INTRO_PENDING);if(shouldPlayIntro(pending,settings[0]?.play_opening??true,reduce))setIntro(true)},[settings,reduce]);
  useEffect(()=>{setDrawer(false)},[path]);
- useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(s=>!s)}};window.addEventListener('keydown',key);const replay=()=>{setReplaying(true);setIntro(true)};window.addEventListener('office-replay',replay);return()=>{window.removeEventListener('keydown',key);window.removeEventListener('office-replay',replay)}},[]);
- const results=searchTables.map(table=>useQuery({...rowsQuery(table),enabled:search}));
- function toggle(){const next=!collapsed;setCollapsed(next);localStorage.setItem('office-sidebar',next?'collapsed':'expanded')}
+ useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setSearch(s=>!s)}};const replay=()=>{setReplaying(true);setIntro(true)};const quickAdd=()=>setQuick(true);window.addEventListener('office-quick-add',quickAdd);window.addEventListener('keydown',key);window.addEventListener('office-replay',replay);return()=>{window.removeEventListener('keydown',key);window.removeEventListener('office-replay',replay);window.removeEventListener('office-quick-add',quickAdd)}},[]);
  async function lock(){await qc.cancelQueries();qc.clear();await supabase.auth.signOut();await navigate({to:'/office',replace:true})}
- let iconIndex=0;
- const nav=<><div className={`flex items-center gap-3 px-5 py-6 ${collapsed?'lg:px-4':''}`}><img src={LOGO} alt="4TV" className="w-10 shrink-0"/><div className={collapsed?'lg:hidden':''}><p className="font-medium">J4denTV</p><p className="mt-1 text-[10px] text-muted-foreground">Private Office</p></div></div>
- <nav aria-label="Office navigation" className="flex-1 space-y-5 overflow-y-auto px-3 pb-6">{NAV_GROUPS.filter(g=>g.items.some(item=>item.to==='/hq')).map(g=><div key={g.group}><p className={`mb-2 px-3 text-xs text-subtle ${collapsed?'lg:hidden':''}`}>{g.group}</p><div className="space-y-1">{g.items.filter(item=>item.to==='/hq').map(item=>{const Icon=icons[iconIndex++]??Globe;return <Link key={item.to} to={item.to} search={{}} className="office-nav-link" title={collapsed?item.label:undefined}><Icon className="h-[18px] w-[18px] shrink-0"/><span className={collapsed?'lg:hidden':''}>{item.label}</span></Link>})}<Link to="/tasks" search={{}} className="office-nav-link" title="Tasks"><CheckSquare className="h-[18px] w-[18px] shrink-0"/><span className={collapsed?'lg:hidden':''}>Tasks</span></Link></div></div>)}<div><p className={`mb-2 px-3 text-xs text-subtle ${collapsed?'lg:hidden':''}`}>Account</p><Button variant="ghost" className="w-full justify-start" onClick={()=>setPreferences(true)} title="Office preferences"><Settings className="h-[18px] w-[18px] shrink-0"/><span className={collapsed?'lg:hidden':''}>Settings</span></Button></div></nav>
- <div className="space-y-1 border-t border-line p-3"><div className={`flex justify-center py-2 ${collapsed?'lg:hidden':''}`}><SpinningLogo/></div><Button asChild variant="ghost" className="w-full justify-start"><Link to="/" title="View Public Website"><ArrowUpRight/><span className={collapsed?'lg:hidden':''}>View Public Website</span></Link></Button><Button variant="ghost" onClick={lock} className="w-full justify-start" title="Lock Office"><LockKeyhole/><span className={collapsed?'lg:hidden':''}>Lock Office</span></Button><Button variant="ghost" onClick={toggle} className="hidden w-full justify-start lg:flex" title={collapsed?'Expand Sidebar':'Collapse Sidebar'} aria-label={collapsed?'Expand Sidebar':'Collapse Sidebar'}>{collapsed?<PanelLeftOpen/>:<PanelLeftClose/>}{!collapsed&&'Collapse Sidebar'}</Button></div></>;
- return <div className="office min-h-screen"><aside className="office-rail fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-navigation lg:flex" data-collapsed={collapsed}>{nav}</aside>
- <Dialog open={drawer} onOpenChange={setDrawer}><DialogContent className="office inset-y-0 left-0 top-0 h-dvh max-w-xs translate-x-0 translate-y-0 rounded-none p-0"><DialogTitle className="sr-only">Office menu</DialogTitle><div className="flex h-full flex-col">{nav}</div></DialogContent></Dialog>
- <div className="office-frame min-w-0" data-collapsed={collapsed}><header className="sticky top-0 z-30 flex h-[72px] items-center justify-between gap-3 border-b border-line bg-background/95 px-4 backdrop-blur-md md:px-8"><div className="flex min-w-0 items-center gap-3"><Button variant="ghost" size="icon" aria-label="Office menu" onClick={()=>setDrawer(true)} className="lg:hidden"><Menu/></Button><span className="truncate text-sm text-muted-foreground">Office <span className="mx-2 text-subtle">/</span> <span className="text-foreground">{titleFor(path)}</span></span></div><div className="flex items-center gap-2"><Button variant="ghost" aria-label="Global search" onClick={()=>setSearch(true)}><Search/><span className="hidden text-muted-foreground md:inline">Search anything</span></Button><Button onClick={()=>setQuick(true)}><Plus/><span className="hidden sm:inline">Quick Add</span></Button><AccountMenu lock={lock} settingsOpen={preferences} setSettingsOpen={setPreferences}/></div></header>
- <main className="mx-auto max-w-[1640px] p-4 py-7 md:p-8"><motion.div key={path} initial={reduce?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.25}}>{children}</motion.div></main></div>
- <Dialog open={quick} onOpenChange={setQuick}><DialogContent className="office max-w-xl"><DialogTitle className="text-2xl font-semibold">Create something</DialogTitle><div className="mt-4 grid gap-2 sm:grid-cols-2">{QUICK_ADD.filter(q=>q.to==='/tasks').map((q,i)=>{const Icon=[Radio,Target,Radio,Radio,Clapperboard,Lightbulb,Target,Users,CheckSquare][i]??Plus;return <Button asChild variant="outline" key={q.type} className="h-14 justify-start"><Link to={q.to} search={{new:q.type}} onClick={()=>setQuick(false)}><Icon/>New {q.label}</Link></Button>})}</div></DialogContent></Dialog>
- <Dialog open={search} onOpenChange={setSearch}><DialogContent className="office p-0"><DialogTitle className="sr-only">Global search</DialogTitle><Command><CommandInput placeholder="Search the Office…"/><CommandList><CommandEmpty>No matching records.</CommandEmpty>{results.map((r,i)=><CommandGroup key={searchTables[i]} heading={searchLabels[i]}>{r.isError&&<p className="p-3 text-sm text-destructive">Couldn't load results.</p>}{r.data?.map(row=>{const record=row as unknown as Record<string,unknown>;const label=String(record['title']??record['name']??record['photo_key']??'Untitled');return <CommandItem key={String(record['id'])} value={`${searchLabels[i]} ${label}`} onSelect={()=>{setSearch(false);navigate({to:searchPaths[0],search:{}})}}>{label}</CommandItem>})}</CommandGroup>)}</CommandList></Command></DialogContent></Dialog>
- <AnimatePresence>{intro&&<Opening close={closeIntro} replay={replaying}/>}</AnimatePresence></div>
+ const nav=<nav aria-label="Office navigation" className="office-tabs max-lg:flex-col">{OFFICE_SECTIONS.map(item=>{const Icon=icons[item.icon];const active=path===item.to||(item.to==='/plan'&&path==='/tasks');return <Link key={item.to} to={item.to} search={{}} className="office-tab" data-active={active} aria-current={active?'page':undefined}><Icon/><span>{item.label}</span></Link>})}</nav>;
+ return <div className="office min-h-screen" data-reduce-motion={reduce}>
+ <header className="border-b border-line bg-navigation">
+ <div className="mx-auto grid min-h-20 max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-5 md:px-10">
+ <div className="flex min-w-0 items-center gap-3"><Button variant="ghost" size="icon" aria-label="Office menu" onClick={()=>setDrawer(true)} className="shrink-0 lg:hidden"><Menu/></Button><Link to="/hq" className="flex min-w-0 items-center gap-3"><img src={LOGO} alt="4TV" className="h-8 w-auto shrink-0"/><span className="min-w-0"><span className="block truncate font-display text-xl font-bold">J4DENTV</span><span className="office-meta hidden text-subtle sm:block">PRIVATE OFFICE</span></span></Link></div>
+ <div className="flex shrink-0 items-center gap-2"><Button variant="ghost" size="icon" aria-label="Global search" onClick={()=>setSearch(true)}><Search/></Button><Button variant="outline" onClick={()=>setQuick(true)} aria-label="Quick Add" className="px-2 sm:px-3"><Plus/><span className="hidden sm:inline">Quick Add</span></Button><Link to="/plan" search={{}} className="ml-3 hidden border-l border-line pl-5 md:inline-flex"><LiveIndicator/></Link><AccountMenu lock={lock} settingsOpen={preferences} setSettingsOpen={setPreferences}/></div>
+ </div>
+ <div className="mx-auto hidden max-w-[1600px] px-10 pb-5 pt-1 lg:block">{nav}</div>
+ </header>
+ <Dialog open={drawer} onOpenChange={setDrawer}><DialogContent className="office inset-y-0 left-0 top-0 h-dvh max-w-xs translate-x-0 translate-y-0 overflow-y-auto rounded-none bg-navigation p-6"><DialogTitle className="office-h">PRIVATE OFFICE</DialogTitle>{nav}<Button asChild variant="ghost"><Link to="/"><ArrowUpRight/>Public website</Link></Button><Button variant="ghost" onClick={lock}><LockKeyhole/>Lock Office</Button></DialogContent></Dialog>
+ <main className="mx-auto max-w-[1600px] px-5 py-9 md:px-10 md:py-10"><motion.div key={path} initial={reduce?false:{opacity:0,y:6}} animate={{opacity:1,y:0}} transition={{duration:.22}}>{children}</motion.div></main>
+ <footer className="mx-auto flex max-w-[1600px] items-center justify-between border-t border-line px-5 py-6 md:px-10"><span className="office-meta text-subtle">J4DENTV / THE PRIVATE OFFICE</span><Button asChild variant="ghost" size="sm"><Link to="/">Public website<ArrowUpRight/></Link></Button></footer>
+ <Dialog open={quick} onOpenChange={setQuick}><DialogContent className="office max-w-lg"><DialogTitle className="office-h">QUICK ADD.</DialogTitle><div className="mt-4 grid gap-2 sm:grid-cols-2">{QUICK_ADD.map(q=><Button asChild variant="outline" key={q.type} className="h-14 justify-start"><Link to={q.to} search={{new:q.type}} onClick={()=>setQuick(false)}><Plus/>New {q.label.toLowerCase()}</Link></Button>)}</div></DialogContent></Dialog>
+ <Dialog open={search} onOpenChange={setSearch}><DialogContent className="office p-0"><DialogTitle className="sr-only">Global search</DialogTitle><OfficeSearch close={()=>setSearch(false)} enabled={search}/></DialogContent></Dialog>
+ <AnimatePresence>{intro&&<Opening close={closeIntro} replay={replaying}/>}</AnimatePresence>
+ </div>;
+}
+function OfficeSearch({close,enabled}:{close:()=>void;enabled:boolean}) {
+ return <Command><CommandInput placeholder="Search the Office…"/><CommandList><CommandEmpty>No matching records.</CommandEmpty>{searchTables.map((table,i)=><SearchGroup key={table} table={table} index={i} enabled={enabled} close={close}/>)}</CommandList></Command>;
+}
+function SearchGroup({table,index,enabled,close}:{table:(typeof searchTables)[number];index:number;enabled:boolean;close:()=>void}) {
+ const {data,isError}=useQuery({...rowsQuery(table),enabled});const navigate=useNavigate();const to=searchPaths[index];
+ return <CommandGroup heading={searchLabels[index]}>{isError&&<p className="p-3 text-sm text-muted-foreground">Could not load {searchLabels[index]?.toLowerCase()}.</p>}{data?.map(row=>{const r=row as unknown as Record<string,unknown>;const label=String(r['title']??r['name']??'Untitled');return <CommandItem key={String(r['id'])} value={`${searchLabels[index]} ${label}`} onSelect={()=>{close();if(to)void navigate({to,search:{new:undefined,open:String(r['id']),view:table==='ideas'?'ideas':undefined}})}}>{label}</CommandItem>})}</CommandGroup>;
 }

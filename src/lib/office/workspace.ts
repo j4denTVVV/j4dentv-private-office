@@ -7,7 +7,7 @@ export const INTRO_PENDING = 'office-intro-pending';
 export function shouldPlayIntro(pending: boolean, enabled: boolean, reduced: boolean) { return pending && enabled && !reduced; }
 export function rowsQuery<T extends TName>(table: T) {
  return queryOptions({ queryKey: [table], queryFn: async (): Promise<Row<T>[]> => {
-  const { data,error } = await supabase.from(table).select('*');
+  const { data,error } = await supabase.from(table).select('*').limit(500);
   if(error) throw error; return (data ?? []) as unknown as Row<T>[];
  }});
 }

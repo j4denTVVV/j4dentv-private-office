@@ -27,7 +27,7 @@ const fail = (e: unknown) => toast.error((e as { message?: string })?.message ??
 export function useTable<T extends TName>(table: T, extraKeys: string[] = []) {
   const qc = useQueryClient();
   const done = () => {
-    for (const k of [table, "activity", ...extraKeys]) qc.invalidateQueries({ queryKey: [k] });
+    for (const k of [table, "activity", "office-count", ...extraKeys]) qc.invalidateQueries({ queryKey: [k] });
   };
   const insert = useMutation({
     mutationFn: async (v: Ins<T> | Ins<T>[]) => {

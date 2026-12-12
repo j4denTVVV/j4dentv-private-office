@@ -1,27 +1,14 @@
-# J4denTV roadmap
-- [ ] Add luxury shimmer and idle motion to the Private Office opening/login; remove access phrases and verify desktop/mobile
-- [x] Replace the Private Office opening with a cinematic layered-light sequence; verify session, skip, replay and reduced-motion behaviour
-- [x] Home redesign continuation — Geist typography/palette, profile menu/preferences, Home layout, desktop/mobile visual checks with fixtures, and 21 rule/regression tests
-- [ ] Home redesign continuation — real saved activity/segments/tasks/preferences verification; blocked by test sessions failing the existing Office session check (owner sign-in required)
-- [ ] Current build — complete personal Office pages, connected editing, private uploads, search, focus and settings
-- [x] Current build — welcome typography updated to Geist, superseding the earlier Space Grotesk request
-- [ ] Personal Office phase 1 — modern identity, new navigation, authenticated opening, Command Centre and Quick Capture
-- [ ] Personal Office phase 2 — Inbox triage, connected Projects, Calendar and Workshop
-- [ ] Personal Office phase 3 — People, private Library uploads, Playbooks and Focus
-- [ ] Personal Office phase 4 — weekly/monthly Review, global search, recently opened and real activity
-- [ ] Personal Office phase 5 — authenticated create/edit/link/upload checks and desktop/mobile testing
-- [x] Private Office welcome splash — correct PRIVATE OFFICE title, Office-only playback, session-only sequence, instant skip and accessibility checks
-- [ ] Complete Office rebuild — shell, sidebar, login intro, information-rich Overview
-- [ ] Complete Office rebuild — all workspace pages, persistent forms, Quick Add and global search
-- [ ] Complete Office rebuild — archive/CMS controls and desktop/mobile end-to-end checks
-- [ ] Current request — remove Photographs, merge Content/Find Me, logo-only header, spinning logo, Elsewhere polish and motion
-- [ ] Current request — launch initial Private Office shell, Overview and saved Tasks
-- [x] Phase 1 — design system, public site (home, /story), photos, eye, favicon
-- [ ] Phase 1b — photo approval workflow (needs Lovable Cloud)
-- [ ] Phase 2 — secure owner login + HQ shell + Overview
-- [ ] Phase 3 — Biography Editor, Photo Archive, Website Manager
-- [ ] Phase 4 — Tasks, Live Planner, Content Studio, Ideas, Calendar, Goals, Search, Quick Add
-- [ ] Phase 5 — Analytics, Collabs, Reviews, Focus, Tools, Equipment, Live Companion, Settings
-- [ ] Phase 6 — refinement
-- [ ] Story page: chapter photos from user's 8 uploads (01: imgs 1-2, 02: 3, 03: 4, 04: 5, 05: 6-7, 06: keep + last img)
-- [ ] Private Office redesign: wire header/menu/search/Quick Add/opening (draft in components/office/Shell.tsx.draft) + build all office pages
+# Private Office master brief
+
+Latest master brief supersedes the earlier sidebar, champagne and cinematic-opening requests. Preserve all public pages and existing private records.
+
+- [ ] Phase 1 — monochrome identity, loaded condensed/body/mono fonts, transparent logo, short entrance, horizontal navigation and Office Control overview
+- [ ] Phase 2 — Europe/London timetable (day/week/month/agenda, persistent drag/edit), verified live indicator, full Live Planner and customised Streamer Operations
+- [ ] Phase 3 — goals/Road to 1K, editable subscriber rewards, equipment/GBP totals, connected tasks/calendar
+- [ ] Phase 4 — social accounts, authorised Metricool or explicit external/manual mode, cross-platform Content Studio, analytics and reports
+- [ ] Phase 5 — ideas/conversions, collaborations, Live Companion, reviews and creator resources
+- [ ] Phase 6 — website drafts/publication, private archive, full settings, security and responsive testing
+- [ ] Real owner entrance success and private persistence checks — requires a session accepted by the existing Office access check; do not replace authentication
+
+## Verification
+- Record only tests actually performed. Fixture checks do not verify authorisation or persistence.
