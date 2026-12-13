@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 
 export function Planner({ create, openId, view, onView, clearAction }: { create?: string; openId?: string; view: string; onView: (view: string) => void; clearAction: () => void }) {
   const streams = useQuery(rowsQuery('streams'));
-  const streamEditor = useEditor('streams', MODULES.live?.fields ?? [], 'stream', MODULES.live?.defaults ?? {});
+  const streamEditor = useEditor('streams', MODULES['live']?.fields ?? [], 'stream', MODULES['live']?.defaults ?? {});
   const eventEditor = useEditor('events', EVENT_FIELDS, 'calendar event', { kind: 'personal' });
   const activeView = ['planner', 'timetable', 'operations'].includes(view) ? view : 'planner';
   useEffect(() => {

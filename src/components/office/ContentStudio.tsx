@@ -12,8 +12,8 @@ import { Button } from '@/components/ui/button';
 export function ContentStudio({ create, openId, view, onView, clearAction }: { create?: string; openId?: string; view: string; onView: (view: string) => void; clearAction: () => void }) {
   const content = useQuery(rowsQuery('content_projects'));
   const ideas = useQuery(rowsQuery('ideas'));
-  const contentEditor = useEditor('content_projects', MODULES.studio?.fields ?? [], 'content project', MODULES.studio?.defaults ?? {});
-  const ideaEditor = useEditor('ideas', MODULES.ideas?.fields ?? [], 'idea', MODULES.ideas?.defaults ?? {});
+  const contentEditor = useEditor('content_projects', MODULES['studio']?.fields ?? [], 'content project', MODULES['studio']?.defaults ?? {});
+  const ideaEditor = useEditor('ideas', MODULES['ideas']?.fields ?? [], 'idea', MODULES['ideas']?.defaults ?? {});
   const contentTable = useTable('content_projects');
   const activeView = view === 'ideas' ? 'ideas' : 'pipeline';
   useEffect(() => {
