@@ -36,6 +36,13 @@
       "when": 1796485860689,
       "tag": "0004_home_command_centre",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797187879265,
+      "tag": "0005_add_equipment_product_images",
+      "breakpoints": true
     }
   ]
 }

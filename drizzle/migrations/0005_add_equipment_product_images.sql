@@ -1,0 +1,1 @@
+ALTER TABLE public.equipment ADD COLUMN thumbnail_url text;

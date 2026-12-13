@@ -1,32 +1,47 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { CalendarDays, CheckSquare, Clapperboard, Target, ArrowUpRight } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { CalendarDays, Check, CheckSquare, Clapperboard, Target, ArrowUpRight } from 'lucide-react';
+import { useTable, type Row } from '@/lib/office/data';
 import { rowsQuery } from '@/lib/office/workspace';
 import { nextPlannedStream, goalProgress } from '@/lib/office/overview';
-import { todayLondon, fmt, fmtDate } from '@/lib/office/time';
+import { openPriorities } from '@/lib/office/home';
+import { todayLondon, fmt, fmtDate, londonDay } from '@/lib/office/time';
 import { Button } from '@/components/ui/button';
-function useCount(table:'tasks'|'content_projects'|'goals') {
- return useQuery({queryKey:['office-count',table],queryFn:async()=>{let query=supabase.from(table).select('id',{count:'exact',head:true});if(table==='tasks')query=query.not('status','in','(done,completed,cancelled)');if(table==='content_projects')query=query.not('status','in','(published,archived,cancelled)');if(table==='goals')query=query.eq('status','active');const {count,error}=await query;if(error)throw error;return count??0;}});
-}
+import { ProgressBar } from './ui';
+
 export function OverviewStats() {
- const tasks=useCount('tasks'),projects=useCount('content_projects'),goals=useCount('goals');
- const streams=useQuery(rowsQuery('streams'));const next=nextPlannedStream(streams.data??[]);
- const stats=[{label:'NEXT STREAM',value:streams.isError?'UNAVAILABLE':streams.isPending?'—':next?.stream_date?fmtDate(next.stream_date,{day:'numeric',month:'short'}).toUpperCase():'NOT SET',sub:next?.title??'Live Planner',Icon:CalendarDays,to:'/plan'},{label:'OPEN TASKS',value:tasks.isError?'—':tasks.data??'—',sub:'Your current priorities',Icon:CheckSquare,to:'/tasks'},{label:'ACTIVE PROJECTS',value:projects.isError?'—':projects.data??'—',sub:'Content in progress',Icon:Clapperboard,to:'/studio'},{label:'ACTIVE GOALS',value:goals.isError?'—':goals.data??'—',sub:'Keep moving forward',Icon:Target,to:'/growth'}] as const;
- return <div className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">{stats.map(s=><Link key={s.label} to={s.to} search={{}} className="office-stat transition-colors hover:border-line-strong"><div className="flex items-center justify-between gap-2"><span className="office-meta text-muted-foreground">{s.label}</span><s.Icon className="h-4 w-4 shrink-0 text-subtle"/></div><p className="office-number mt-5 break-words">{s.value}</p><p className="mt-3 truncate text-xs text-subtle">{s.sub}</p></Link>)}</div>;
-}
-export function DailySchedule() {
- const events=useQuery(rowsQuery('events'));const day=todayLondon();const rows=(events.data??[]).filter(e=>fmt(e.starts_at,{year:'numeric',month:'2-digit',day:'2-digit'})===fmt(`${day}T12:00:00Z`,{year:'numeric',month:'2-digit',day:'2-digit'})).sort((a,b)=>a.starts_at.localeCompare(b.starts_at));
- return <section className="office-home-section"><div className="mb-5 flex items-center justify-between"><h2>TODAY'S TIMETABLE</h2><CalendarDays className="h-4 w-4 text-subtle"/></div>{events.isError?<p className="text-muted-foreground">Schedule unavailable.</p>:events.isPending?<p className="text-subtle">Loading schedule…</p>:rows.length?<ul className="divide-y divide-line">{rows.map(e=><li key={e.id} className="grid grid-cols-[64px_minmax(0,1fr)] gap-4 py-3"><span className="office-meta text-muted-foreground">{fmt(e.starts_at,{hour:'2-digit',minute:'2-digit'})}</span><span className="min-w-0"><span className="block truncate font-medium">{e.title}</span><span className="office-meta text-subtle">{e.kind}</span></span></li>)}</ul>:<p className="text-muted-foreground">No events scheduled today.</p>}</section>;
-}
-export function GrowthSnapshot() {
- const goals=useQuery(rowsQuery('goals'));const milestones=useQuery(rowsQuery('milestones'));const road=goals.data?.find(g=>g.platform?.toLowerCase()==='twitch'&&g.kind.toLowerCase().includes('follower'));
- const progress=road?goalProgress(road.current,road.target):null;
- const next=milestones.data?.filter(m=>!['completed','achieved'].includes(m.status)).sort((a,b)=>a.subs-b.subs)[0];
- return <section className="office-home-section"><div className="mb-5 flex items-center justify-between"><h2>ROAD TO 1K</h2><Link to="/growth" search={{}}><ArrowUpRight className="h-4 w-4"/></Link></div><div className="flex items-baseline gap-3"><span className="office-number">{road?.current??'—'}</span><span className="office-meta text-subtle">/ {road?.target??1000} FOLLOWERS</span></div>{progress?<><div className="mt-5 h-1 w-full overflow-hidden rounded-full bg-elevated"><progress className="office-progress h-1 w-full" max={100} value={progress.percent}/></div><p className="office-meta mt-3 text-muted-foreground">{progress.remaining} TO GO / {progress.percent.toFixed(1)}%</p></>:<p className="mt-4 text-sm text-muted-foreground">{goals.isError?'Follower goal unavailable.':'Current follower count not recorded.'}</p>}{road?.deadline&&<p className="office-meta mt-3 text-subtle">TARGET / {fmtDate(road.deadline)}</p>}<div className="mt-7 border-t border-line pt-5"><p className="office-meta text-subtle">NEXT SUBSCRIBER MILESTONE</p>{next?<><p className="mt-2 font-display text-2xl font-semibold">{next.subs} SUBSCRIBERS</p><p className="mt-2 text-sm text-muted-foreground">{next.reward}</p></>:<p className="mt-2 text-sm text-muted-foreground">{milestones.isError?'Milestones unavailable.':'No pending milestone recorded.'}</p>}</div></section>;
-}
-export function WorkSnapshot() {
- const content=useQuery(rowsQuery('content_projects'));const activity=useQuery(rowsQuery('activity'));
- const rows=(content.data??[]).filter(c=>!['published','archived','cancelled'].includes(c.status));
- return <><section className="office-home-section"><div className="mb-5 flex items-center justify-between"><h2>ACTIVE CONTENT</h2><Button asChild variant="ghost" size="sm"><Link to="/studio" search={{}}>View all<ArrowUpRight/></Link></Button></div>{content.isError?<p className="text-muted-foreground">Content unavailable.</p>:rows.length?<ul className="divide-y divide-line">{rows.slice(0,4).map(c=><li key={c.id} className="flex items-center justify-between gap-4 py-3"><span className="min-w-0"><span className="block truncate">{c.title}</span><span className="office-meta text-subtle">{c.platform??'CONTENT'} / {c.status}</span></span>{c.due_date&&<span className="office-meta shrink-0 text-muted-foreground">{fmtDate(c.due_date,{day:'numeric',month:'short'})}</span>}</li>)}</ul>:<p className="text-muted-foreground">No content projects in progress.</p>}</section><section className="office-home-section"><h2 className="mb-5">RECENT ACTIVITY</h2>{activity.isError?<p className="text-muted-foreground">Activity unavailable.</p>:activity.data?.length?<ul className="divide-y divide-line">{activity.data.slice(0,5).map(a=><li key={a.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 py-3"><span className="min-w-0 break-words text-sm">{a.label}</span><span className="office-meta text-subtle">{fmt(a.created_at,{day:'numeric',month:'short'})}</span></li>)}</ul>:<p className="text-muted-foreground">No recent actions recorded.</p>}</section></>;
+  const tasks = useQuery(rowsQuery('tasks'));
+  const projects = useQuery(rowsQuery('content_projects'));
+  const goals = useQuery(rowsQuery('goals'));
+  const streams = useQuery(rowsQuery('streams'));
+  const taskTable = useTable('tasks');
+  const next = nextPlannedStream(streams.data ?? []);
+  const today = todayLondon();
+  const allTasks = tasks.data ?? [];
+  const dueToday = allTasks.filter(task => task.due_date === today && task.status !== 'done');
+  const doneToday = allTasks.filter(task => task.completed_at && londonDay(task.completed_at) === today);
+  const nextTask = openPriorities(dueToday)[0] ?? openPriorities(allTasks)[0];
+  const activeContent = (projects.data ?? []).filter(project => !['published', 'archived', 'cancelled'].includes(project.status));
+  const goal = goals.data?.find(item => item.status === 'active');
+  const progress = goal ? goalProgress(goal.current, goal.target) : null;
+  return <div className="office-stat-grid">
+    <section className="office-stat"><div className="flex items-center justify-between"><span className="office-meta text-muted-foreground">NEXT STREAM</span><CalendarDays /></div>
+      <p className="office-number mt-5">{streams.isPending ? '—' : next?.stream_date ? fmtDate(next.stream_date, { day: 'numeric', month: 'short' }).toUpperCase() : 'NOT SET'}</p>
+      <p className="mt-2 truncate text-sm font-medium">{next?.title ?? 'Nothing scheduled'}</p><p className="office-meta mt-2 truncate text-subtle">{next ? `${next.start_time?.slice(0, 5) ?? 'TIME NOT SET'} / ${next.platform ?? 'TWITCH'}` : 'PLAN YOUR NEXT STREAM'}</p>
+      <Button asChild size="sm" variant="ghost" className="mt-4 px-0"><Link to="/plan" search={next ? {} : { new: 'stream' }}>{next ? 'Open Live Planner' : 'Plan stream'}<ArrowUpRight /></Link></Button>
+    </section>
+    <section className="office-stat"><div className="flex items-center justify-between"><span className="office-meta text-muted-foreground">TASKS TODAY</span><CheckSquare /></div>
+      <p className="office-number mt-5">{dueToday.length}<span className="ml-3 text-xl text-subtle">DUE</span></p><p className="office-meta mt-2 text-subtle">{doneToday.length} COMPLETED TODAY</p>
+      {nextTask ? <div className="mt-3 flex items-center gap-2"><Button size="icon" variant="outline" className="h-6 w-6 shrink-0 rounded-full" aria-label={`Complete ${nextTask.title}`} onClick={() => taskTable.update.mutate({ id: nextTask.id, status: 'done', completed_at: new Date().toISOString() })} /><span className="truncate text-sm">{nextTask.title}</span></div> : <p className="mt-3 text-sm text-muted-foreground">Nothing due right now.</p>}
+    </section>
+    <section className="office-stat"><div className="flex items-center justify-between"><span className="office-meta text-muted-foreground">CONTENT IN PROGRESS</span><Clapperboard /></div>
+      <p className="office-number mt-5">{activeContent.length}</p><p className="mt-2 truncate text-sm font-medium">{activeContent[0]?.title ?? 'No active content'}</p><p className="office-meta mt-2 truncate text-subtle">{activeContent[0] ? `${activeContent[0].platform ?? 'CONTENT'} / ${activeContent[0].status}` : 'YOUR PIPELINE IS CLEAR'}</p>
+      <Button asChild size="sm" variant="ghost" className="mt-4 px-0"><Link to="/studio" search={{}}>Content Studio<ArrowUpRight /></Link></Button>
+    </section>
+    <section className="office-stat"><div className="flex items-center justify-between"><span className="office-meta text-muted-foreground">CURRENT GOAL</span><Target /></div>
+      <p className="office-number mt-5">{progress ? `${progress.percent.toFixed(0)}%` : '—'}</p><p className="mt-2 truncate text-sm font-medium">{goal?.title ?? 'No active goal'}</p>
+      {progress ? <><ProgressBar value={progress.percent} label={`${goal?.title} progress`} /><p className="office-meta mt-2 text-subtle">{goal?.current ?? 0} / {goal?.target} {goal?.unit ?? ''}</p></> : <p className="mt-3 text-sm text-muted-foreground">Add a target in Growth.</p>}
+      <Button asChild size="sm" variant="ghost" className="mt-4 px-0"><Link to="/growth" search={{}}>Open Growth<ArrowUpRight /></Link></Button>
+    </section>
+  </div>;
 }

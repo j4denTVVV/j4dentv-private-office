@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
 export type LiveStatus =
-  | { state: "live"; title: string; game: string; startedAt: string; url: string }
+  | { state: "live"; title: string; game: string; startedAt: string; viewers: number | null; url: string }
   | { state: "offline"; next: { title: string; start: string; category: string | null } | null; url: string }
   | { state: "unavailable"; url: string };
 
@@ -20,7 +20,7 @@ export const getLiveStatus = createServerFn({ method: "GET" }).handler(async ():
     const s = await call(`streams?user_login=${CHANNEL}`);
     if (!s || !Array.isArray(s.data)) return { state: "unavailable", url: URL_ };
     const live = s.data[0];
-    if (live) return { state: "live", title: String(live["title"] ?? ""), game: String(live["game_name"] ?? ""), startedAt: String(live["started_at"] ?? ""), url: URL_ };
+    if (live) return { state: "live", title: String(live["title"] ?? ""), game: String(live["game_name"] ?? ""), startedAt: String(live["started_at"] ?? ""), viewers: typeof live["viewer_count"] === "number" ? live["viewer_count"] : null, url: URL_ };
     let next = null;
     const u = await call(`users?login=${CHANNEL}`);
     const id = u && Array.isArray(u.data) ? u.data[0]?.["id"] : undefined;

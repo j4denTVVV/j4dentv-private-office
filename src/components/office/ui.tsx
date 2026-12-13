@@ -58,8 +58,21 @@ export function Loading() {
 }
 
 export function Pill({ children, tone = "default" }: { children: ReactNode; tone?: "default" | "gold" | "quiet" }) {
-  const c = tone === "gold" ? "border-champagne/50 text-champagne" : tone === "quiet" ? "border-line text-subtle" : "border-line-strong text-muted-foreground";
+  const c = tone === "gold" ? "border-line-strong text-foreground" : tone === "quiet" ? "border-line text-subtle" : "border-line-strong text-muted-foreground";
   return <span className={`inline-flex h-6 items-center rounded-full border px-2.5 text-[11px] ${c}`}>{children}</span>;
+}
+
+export function Panel({ title, action, children, className = "", id }: { title: string; action?: ReactNode; children: ReactNode; className?: string; id?: string }) {
+  return <section id={id} className={`office-panel ${className}`}>
+    <div className="mb-5 flex items-center justify-between gap-3"><h2>{title}</h2>{action}</div>
+    {children}
+  </section>;
+}
+
+export function ProgressBar({ value, label }: { value: number; label: string }) {
+  return <div className="office-progress-track" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value)}>
+    <span style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
+  </div>;
 }
 
 export const btn = lux;
@@ -70,7 +83,7 @@ export const isOverdue = (d: string | null | undefined) => !!d && d < todayLondo
 export type Field = {
   name: string;
   label: string;
-  type?: "text" | "textarea" | "date" | "datetime-local" | "number" | "select" | "url" | "checkbox";
+  type?: "text" | "textarea" | "date" | "datetime-local" | "time" | "number" | "select" | "url" | "checkbox";
   options?: readonly string[];
   required?: boolean;
   wide?: boolean;
@@ -120,7 +133,7 @@ export function RecordDialog({ open, onClose, title, fields, initial, onSubmit, 
                       {f.options?.map((o) => <option key={o} value={o}>{o}</option>)}
                     </select>
                   ) : f.type === "checkbox" ? (
-                    <input type="checkbox" className="ml-3 h-4 w-4 accent-[var(--champagne)]" checked={!!v[f.name]} onChange={(e) => setV({ ...v, [f.name]: e.target.checked })} />
+                    <input type="checkbox" className="ml-3 h-4 w-4 accent-foreground" checked={!!v[f.name]} onChange={(e) => setV({ ...v, [f.name]: e.target.checked })} />
                   ) : (
                     <input type={f.type ?? "text"} required={f.required} step={f.type === "number" ? "any" : undefined} className="oi mt-2 h-11" value={(v[f.name] as string | number) ?? ""} onChange={(e) => setV({ ...v, [f.name]: e.target.value })} />
                   )}

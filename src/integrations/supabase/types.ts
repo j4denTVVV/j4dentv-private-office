@@ -239,6 +239,7 @@ export type Database = {
           owner_id: string
           price_gbp: number | null
           status: string
+          thumbnail_url: string | null
         }
         ComputedFields: never
         Insert: {
@@ -253,6 +254,7 @@ export type Database = {
           owner_id?: string
           price_gbp?: number | null
           status?: string
+          thumbnail_url?: string | null
         }
         Update: {
           brand?: string | null
@@ -266,6 +268,7 @@ export type Database = {
           owner_id?: string
           price_gbp?: number | null
           status?: string
+          thumbnail_url?: string | null
         }
         Relationships: []
       }

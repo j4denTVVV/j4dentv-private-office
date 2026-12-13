@@ -53,8 +53,8 @@ export function AccountMenu({ lock, settingsOpen, setSettingsOpen }: { lock: () 
         <DialogTitle className="text-xl font-semibold">Office preferences</DialogTitle>
         {isError ? <p role="alert" className="text-sm text-destructive">Could not load your saved preferences.</p> : <form onSubmit={save} className="mt-3 space-y-5">
           <label className="block text-sm">Display name<input className="oi mt-2 h-11" value={name} onChange={e => setName(e.target.value)} maxLength={80} /></label>
-          <label className="flex items-center justify-between gap-4 text-sm">Welcome on entry<input type="checkbox" className="h-4 w-4 accent-champagne" checked={opening} onChange={e => setOpening(e.target.checked)} /></label>
-          <label className="flex items-center justify-between gap-4 text-sm">Reduce motion<input type="checkbox" className="h-4 w-4 accent-champagne" checked={reduce} onChange={e => setReduce(e.target.checked)} /></label>
+          <label className="flex items-center justify-between gap-4 text-sm">Welcome on entry<input type="checkbox" className="h-4 w-4 accent-foreground" checked={opening} onChange={e => setOpening(e.target.checked)} /></label>
+          <label className="flex items-center justify-between gap-4 text-sm">Reduce motion<input type="checkbox" className="h-4 w-4 accent-foreground" checked={reduce} onChange={e => setReduce(e.target.checked)} /></label>
           <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setSettingsOpen(false)}>Cancel</Button><Button type="submit" disabled={busy || !data}>{busy ? 'Saving…' : 'Save preferences'}</Button></div>
         </form>}
       </DialogContent>

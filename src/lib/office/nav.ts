@@ -12,6 +12,15 @@ export const OFFICE_SECTIONS = [
 export const NAV_GROUPS = [{group:'Office',items:OFFICE_SECTIONS}] as const;
 export type OfficePath=(typeof OFFICE_SECTIONS)[number]['to']|'/tasks';
 export function titleFor(path:string) { if(path==='/tasks')return 'Tasks'; return OFFICE_SECTIONS.find(i=>path.startsWith(i.to))?.label??'Private Office'; }
-export const QUICK_ADD=[{label:'Stream',to:'/plan',type:'stream'},{label:'Content',to:'/studio',type:'content'},{label:'Task',to:'/tasks',type:'Task'},{label:'Idea',to:'/studio',type:'idea'},{label:'Goal',to:'/growth',type:'goal'},{label:'Equipment',to:'/equipment',type:'equipment'}] as const;
+export const QUICK_ADD=[
+ {label:'Task',to:'/tasks',type:'Task'},
+ {label:'Stream',to:'/plan',type:'stream'},
+ {label:'Content idea',to:'/studio',type:'idea'},
+ {label:'Content project',to:'/studio',type:'content'},
+ {label:'Calendar event',to:'/plan',type:'event'},
+ {label:'Collaboration',to:'/social',type:'collab'},
+ {label:'Goal',to:'/growth',type:'goal'},
+ {label:'Equipment item',to:'/equipment',type:'equipment'},
+] as const;
 export const newSearch=(s:Record<string,unknown>):{new?:string|undefined;open?:string|undefined;view?:string|undefined}=>({new:typeof s['new']==='string'?s['new']:undefined,open:typeof s['open']==='string'?s['open']:undefined,view:typeof s['view']==='string'?s['view']:undefined});
 export const OPENING_KEY='office-opening-played';
